@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>West Palm Beach Data Transparency Initiative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF9F3;
+    --panel:#FFFFFF;
+    --sand:#F1E9D8;
+    --teal:#1F6F71;
+    --teal-dark:#175457;
+    --coral:#E2703A;
+    --ink:#28322D;
+    --muted:#6B7268;
+    --line:#E4DEC9;
+    --ring: rgba(31,111,113,0.25);
+    --display:'Fraunces', serif;
+    --sans:'Public Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:var(--sans); line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--teal); color:#fff; }
+  a{color:inherit;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
+  img,svg{display:block;}
+
+  /* ---------- NAV ---------- */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,249,243,0.92); backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navrow{
+    display:flex; align-items:center; gap:22px;
+    max-width:1080px; margin:0 auto; padding:16px 28px;
+  }
+  .navrow .brand{
+    font-family:var(--display); font-weight:600; font-size:16px;
+    color:var(--teal-dark); margin-right:auto; white-space:nowrap;
+  }
+  .navlinks{ display:flex; gap:6px; flex-wrap:wrap; }
+  .navlinks a{
+    font-size:13.5px; font-weight:600; text-decoration:none; color:var(--ink);
+    padding:8px 12px; border-radius:20px; white-space:nowrap;
+    transition:background .15s ease, color .15s ease;
+  }
+  .navlinks a:hover{ background:var(--sand); }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding:72px 0 64px; }
+  .hero-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:48px; align-items:center; }
+  @media (max-width:820px){ .hero-grid{ grid-template-columns:1fr; } }
+  .eyebrow{
+    font-size:13px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--teal); margin:0 0 14px;
+  }
+  .hero h1{
+    font-family:var(--display); font-weight:600; color:var(--ink);
+    font-size:clamp(2.1rem, 4.6vw, 3.3rem); line-height:1.12; margin:0 0 18px; max-width:14ch;
+  }
+  .hero p.lede{ font-size:17px; color:var(--muted); max-width:52ch; margin:0 0 26px; }
+  .hero-actions{ display:flex; gap:12px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-weight:700; font-size:14.5px; text-decoration:none;
+    padding:13px 22px; border-radius:10px; border:2px solid transparent;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-fill{ background:var(--teal); color:#fff; }
+  .btn-fill:hover{ background:var(--teal-dark); }
+  .btn-ghost{ border-color:var(--line); color:var(--ink); }
+  .btn-ghost:hover{ border-color:var(--teal); }
+
+  .hero-art{
+    background:var(--panel); border:1px solid var(--line); border-radius:20px;
+    padding:26px; box-shadow:0 18px 40px -28px rgba(40,50,45,0.35);
+  }
+  .hero-art .row{
+    display:flex; align-items:center; gap:12px; padding:12px 0;
+    border-bottom:1px solid var(--line); font-size:14px;
+  }
+  .hero-art .row:last-child{ border-bottom:none; }
+  .dot{ width:9px; height:9px; border-radius:50%; flex:none; }
+  .hero-art small{ color:var(--muted); display:block; margin-top:14px; font-size:12.5px; }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{ padding:68px 0; }
+  section.alt{ background:var(--sand); }
+  h2.head{
+    font-family:var(--display); font-weight:600; color:var(--ink);
+    font-size:clamp(1.6rem,3vw,2.15rem); margin:0 0 16px;
+  }
+  .lede{ max-width:66ch; color:var(--muted); font-size:16px; }
+
+  /* ---------- Data categories ---------- */
+  .index-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px; margin-top:34px;
+  }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:16px;
+    padding:22px 22px 24px;
+  }
+  .card .ico{
+    width:38px; height:38px; border-radius:10px; background:var(--sand);
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+    font-size:18px;
+  }
+  .card h3{ font-family:var(--display); font-weight:600; font-size:1.12rem; margin:0 0 8px; }
+  .card p{ font-size:14px; color:var(--muted); margin:0; }
+
+  /* ---------- Steps ---------- */
+  .steps{ margin-top:34px; display:flex; flex-direction:column; gap:0; }
+  .step{
+    display:grid; grid-template-columns:44px 1fr; gap:18px;
+    padding:22px 0; border-top:1px solid var(--line);
+  }
+  .step:last-child{ border-bottom:1px solid var(--line); }
+  .step .num{
+    width:34px; height:34px; border-radius:50%; background:var(--teal); color:#fff;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:14px;
+  }
+  .step h4{ font-family:var(--display); font-weight:600; margin:0 0 6px; font-size:1.08rem; }
+  .step p{ margin:0; color:var(--muted); font-size:14.5px; max-width:58ch; }
+
+  /* ---------- Assistant demo ---------- */
+  .assist-panel{
+    margin-top:32px; display:grid; grid-template-columns:1fr 1.3fr; gap:0;
+    border:1px solid var(--line); border-radius:18px; overflow:hidden; background:var(--panel);
+  }
+  @media (max-width:760px){ .assist-panel{ grid-template-columns:1fr; } }
+  .assist-side{ padding:26px; border-right:1px solid var(--line); background:var(--sand); }
+  @media (max-width:760px){ .assist-side{ border-right:none; border-bottom:1px solid var(--line); } }
+  .assist-side h4{ font-family:var(--display); font-weight:600; margin:0 0 8px; }
+  .assist-side p{ font-size:13.8px; color:var(--muted); }
+  .sample-q{
+    display:block; width:100%; text-align:left;
+    font-family:var(--sans); font-size:13.5px; font-weight:600;
+    background:var(--panel); border:1px solid var(--line); border-radius:10px;
+    padding:10px 13px; margin-top:9px; cursor:pointer; color:var(--teal-dark);
+    transition:border-color .15s ease;
+  }
+  .sample-q:hover{ border-color:var(--teal); }
+  .chat-window{ padding:22px; display:flex; flex-direction:column; gap:12px; min-height:280px; }
+  .msg{ max-width:82%; padding:11px 15px; font-size:13.8px; border-radius:14px; }
+  .msg.user{ align-self:flex-end; background:var(--teal); color:#fff; border-bottom-right-radius:4px; }
+  .msg.bot{ align-self:flex-start; background:var(--sand); border-bottom-left-radius:4px; }
+  .chat-tag{ font-size:10.5px; font-weight:700; letter-spacing:0.04em; color:inherit; opacity:0.65; display:block; margin-bottom:3px; text-transform:uppercase;}
+  .chat-input-row{ display:flex; border-top:1px solid var(--line); }
+  .chat-input-row input{
+    flex:1; border:none; background:transparent; padding:15px 18px;
+    font-family:var(--sans); font-size:13.5px; color:var(--ink);
+  }
+  .chat-input-row input:focus{ outline:none; }
+  .chat-input-row button{
+    border:none; background:var(--teal); color:#fff;
+    font-family:var(--sans); font-weight:700; font-size:13px; padding:0 22px; cursor:pointer;
+  }
+  .chat-input-row button:hover{ background:var(--teal-dark); }
+
+  /* ---------- Search demo ---------- */
+  .search-shell{ margin-top:32px; border:1px solid var(--line); background:var(--panel); border-radius:18px; overflow:hidden; }
+  .search-bar{ display:flex; align-items:center; border-bottom:1px solid var(--line); }
+  .search-bar input{
+    flex:1; border:none; background:transparent; padding:16px 18px; font-size:14.5px; font-family:var(--sans);
+  }
+  .search-bar input:focus{ outline:none; }
+  .search-bar span.icon{ padding:0 18px; color:var(--teal); font-size:16px; }
+  .result-list{ padding:6px 0; }
+  .result{
+    display:flex; justify-content:space-between; gap:14px;
+    padding:14px 20px; border-bottom:1px solid var(--line); font-size:14px;
+  }
+  .result:last-child{ border-bottom:none; }
+  .result .rtitle{ font-weight:600; }
+  .result .rmeta{ font-size:12px; color:var(--muted); }
+  .sample-flag{ font-size:12px; color:var(--muted); text-align:right; padding:10px 20px 16px; }
+
+  /* ---------- Timeline table ---------- */
+  table.timeline{ width:100%; border-collapse:collapse; margin-top:26px; font-size:14.5px; }
+  table.timeline th, table.timeline td{ text-align:left; padding:13px 14px; border-bottom:1px solid var(--line); }
+  table.timeline th{ font-size:12.5px; text-transform:uppercase; letter-spacing:0.04em; color:var(--teal); }
+
+  /* ---------- Get involved ---------- */
+  .survey-box{
+    margin-top:30px; border:1px solid var(--line); border-radius:18px; padding:28px; background:var(--panel);
+  }
+  .survey-box h4{ font-family:var(--display); font-weight:600; margin:0 0 8px; font-size:1.25rem; }
+  .survey-box p{ font-size:14.5px; color:var(--muted); margin:0 0 20px; max-width:56ch; }
+  .survey-fields{ display:flex; flex-wrap:wrap; gap:10px; }
+  .survey-fields input, .survey-fields select{
+    font-family:var(--sans); font-size:14px; padding:12px 14px;
+    border:1px solid var(--line); border-radius:10px; background:var(--bg); flex:1; min-width:160px;
+  }
+  .btn-primary{
+    font-family:var(--sans); font-weight:700; font-size:14px;
+    background:var(--coral); color:#fff; border:none; border-radius:10px;
+    padding:12px 22px; cursor:pointer;
+  }
+  .form-note{ font-size:12.5px; color:var(--muted); margin-top:12px; }
+
+  /* ---------- About / refs ---------- */
+  .obj-list{ margin-top:22px; padding:0; list-style:none; display:flex; flex-direction:column; gap:0; }
+  .obj-list li{
+    padding:14px 0; border-top:1px solid var(--line);
+    font-size:15px; color:var(--ink); display:flex; gap:12px;
+  }
+  .obj-list li:last-child{ border-bottom:1px solid var(--line); }
+  .obj-list li::before{ content:"○"; color:var(--teal); font-size:12px; margin-top:5px; }
+  .refs{ margin-top:18px; font-size:13.5px; color:var(--muted); padding-left:0; list-style:none; }
+  .refs li{ margin-bottom:10px; padding-left:0; }
+
+  footer{ padding:40px 0 60px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="navrow">
+    <span class="brand">WPB Transparency Project</span>
+    <nav class="navlinks">
+      <a href="#data">What's Collected</a>
+      <a href="#request">Request Records</a>
+      <a href="#assistant">Ask the Assistant</a>
+      <a href="#search">Sample Search</a>
+      <a href="#involved">Get Involved</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">A research prototype for West Palm Beach residents</p>
+      <h1>Know what the city knows about you</h1>
+      <p class="lede">
+        Local government holds a surprising amount of personal information — traffic camera logs, property
+        files, permits, court records. This project makes that information easier to understand, and shows
+        you exactly how to look, ask, or fix something, using the public records process that already exists.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-fill" href="#data">See what's collected</a>
+        <a class="btn btn-ghost" href="#request">Request your records</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="row"><span class="dot" style="background:#1F6F71"></span> Traffic camera policy near you</div>
+      <div class="row"><span class="dot" style="background:#E2703A"></span> Your property file, in plain language</div>
+      <div class="row"><span class="dot" style="background:#1F6F71"></span> Court records: what's public, what isn't</div>
+      <div class="row"><span class="dot" style="background:#E2703A"></span> Ask a question, get pointed to the right office</div>
+      <small>A guided way in — not a new database.</small>
+    </div>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <p class="eyebrow">Records Guide</p>
+    <h2 class="head">What local government may hold about you</h2>
+    <p class="lede">Drawn from a review of city and county data practices. Each category links to a plain-language explanation, not raw feeds — no live or personal data appears anywhere on this prototype.</p>
+    <div class="index-grid">
+      <div class="card"><div class="ico">🚦</div><h3>Traffic &amp; roadway cameras</h3><p>Automated license plate readers and intersection cameras used for enforcement and traffic management.</p></div>
+      <div class="card"><div class="ico">🏠</div><h3>Property &amp; permit records</h3><p>Ownership history, assessed value, and permit filings tied to a residential or commercial address.</p></div>
+      <div class="card"><div class="ico">⚖️</div><h3>Court records</h3><p>Filings and dispositions maintained by county courts — some public, some restricted by statute.</p></div>
+      <div class="card"><div class="ico">🚨</div><h3>Public safety records</h3><p>Incident reports and related records maintained by local law enforcement and emergency services.</p></div>
+      <div class="card"><div class="ico">📋</div><h3>Permits &amp; licensing</h3><p>Business licenses, event permits, and inspection records tied to an individual or organization.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="request" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Step by Step</p>
+    <h2 class="head">How a records request actually works</h2>
+    <p class="lede">This project doesn't create a new legal channel — it explains the one that already exists under Florida's public records law, in plain language.</p>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><h4>Identify the holding agency</h4><p>City department, county office, or court clerk — we point you to the right one instead of a general inquiry line.</p></div></div>
+      <div class="step"><span class="num">2</span><div><h4>Check what's already public</h4><p>Some property, permit, and court records are searchable without a formal request at all.</p></div></div>
+      <div class="step"><span class="num">3</span><div><h4>Submit a written request</h4><p>Florida law doesn't require a specific form — a plain email describing the record is generally enough.</p></div></div>
+      <div class="step"><span class="num">4</span><div><h4>Track response timelines</h4><p>Agencies must respond in a reasonable time; we explain what that means in practice and what to do if it's ignored.</p></div></div>
+      <div class="step"><span class="num">5</span><div><h4>Escalate, correct, or appeal</h4><p>Where the law allows correction or removal, we link directly to that process.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="assistant">
+  <div class="wrap">
+    <p class="eyebrow">Prototype Feature</p>
+    <h2 class="head">Ask the transparency assistant</h2>
+    <p class="lede">A proposed AI guide to help residents navigate records procedures — shown here with sample, pre-scripted answers only. No live model or personal data is connected in this prototype.</p>
+    <div class="assist-panel">
+      <div class="assist-side">
+        <h4>Try a sample question</h4>
+        <p>Tap one to see how the assistant would respond.</p>
+        <button class="sample-q" data-q="cam">Does the city keep footage from traffic cameras?</button>
+        <button class="sample-q" data-q="req">How do I request my own property file?</button>
+        <button class="sample-q" data-q="remove">Can I get incorrect information removed?</button>
+        <button class="sample-q" data-q="who">Who else can see my permit records?</button>
+      </div>
+      <div>
+        <div class="chat-window" id="chatWindow">
+          <div class="msg bot"><span class="chat-tag">Assistant</span>Ask a question on the left, or type your own below — answers here are illustrative only.</div>
+        </div>
+        <div class="chat-input-row">
+          <input id="chatInput" type="text" placeholder="Type a question…" />
+          <button id="chatSend">Ask</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="search" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Prototype Feature</p>
+    <h2 class="head">Sample search interface</h2>
+    <p class="lede">A demonstration only, populated with invented sample entries — never live or personal records — to test whether a search-style layout helps residents understand data categories.</p>
+    <div class="search-shell">
+      <div class="search-bar">
+        <span class="icon">🔍</span>
+        <input id="searchInput" placeholder="Try “permit”, “camera”, or “court”…" />
+      </div>
+      <div class="result-list" id="resultList"></div>
+      <div class="sample-flag">— sample data only, for demonstration —</div>
+    </div>
+  </div>
+</section>
+
+<section id="involved">
+  <div class="wrap">
+    <p class="eyebrow">Participate</p>
+    <h2 class="head">Help shape the platform</h2>
+    <p class="lede">The research includes a resident survey on awareness of data collection and interest in a transparency tool. This mockup shows how sign-up would work — it does not submit anywhere yet.</p>
+    <div class="survey-box">
+      <h4>Join the resident survey</h4>
+      <p>Five minutes, anonymous, IRB-reviewed. Used only to gauge public attitudes toward local surveillance and data transparency.</p>
+      <div class="survey-fields">
+        <input type="email" placeholder="Email (optional)" disabled />
+        <select disabled><option>West Palm Beach ZIP code</option></select>
+        <button class="btn-primary" type="button" disabled>Notify me when it launches</button>
+      </div>
+      <p class="form-note">Prototype only — this form is not yet connected to a live survey instrument.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">About the Research</p>
+    <h2 class="head">The question behind this project</h2>
+    <p class="lede"><strong>Research question:</strong> How can a digital platform improve transparency and public understanding of government-held personal information while respecting legal, ethical, and technical constraints?</p>
+    <ul class="obj-list">
+      <li>Investigate what categories of personal information local governments collect and maintain</li>
+      <li>Examine current legal processes that let citizens access government records concerning themselves</li>
+      <li>Identify public attitudes toward government surveillance and data transparency</li>
+      <li>Explore the technical and legal feasibility of a resident transparency platform</li>
+      <li>Develop a prototype demonstrating how that information could be presented</li>
+    </ul>
+
+    <p class="eyebrow" style="margin-top:38px;">Timeline</p>
+    <table class="timeline">
+      <tr><th>Week</th><th>Task</th></tr>
+      <tr><td>Week 1</td><td>Literature review</td></tr>
+      <tr><td>Week 2</td><td>Data collection &amp; preprocessing</td></tr>
+      <tr><td>Week 3</td><td>Prototype development</td></tr>
+      <tr><td>Week 4</td><td>Evaluation &amp; testing</td></tr>
+      <tr><td>Week 5</td><td>Final presentation &amp; documentation</td></tr>
+    </table>
+
+    <p class="eyebrow" style="margin-top:38px;">Ethical considerations</p>
+    <p class="lede">Only publicly available information or data voluntarily provided by survey participants is used. The project does not implement facial recognition or collect biometric information, and follows applicable privacy law and informed-consent standards for all survey participants.</p>
+
+    <p class="eyebrow" style="margin-top:38px;">References</p>
+    <ul class="refs">
+      <li>D. Lyon, "Surveillance Culture: Engagement, Exposure, and Ethics in Digital Modernity," <em>International Journal of Communication</em>, vol. 11, pp. 824–842, Jan. 2017.</li>
+      <li>K. Eck, S. Hatz, C. Crabtree, A. Tago, "Evade and Deceive? Citizen Responses to Surveillance," <em>The Journal of Politics</em>, vol. 83, no. 4, Oct. 2021.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Levni Apraku-Mensah · Florida Atlantic University · Funded by the National Science Foundation</span>
+    <span>Research prototype — not an official City of West Palm Beach or Palm Beach County website</span>
+  </div>
+</footer>
+
+<script>
+  // Assistant demo
+  const answers = {
+    cam: "Some intersections and public safety systems in the area do use camera footage, typically retained for a limited period under city policy. This platform would link you to the specific retention policy for the system near you, rather than storing footage itself.",
+    req: "You can request your property file directly from the county property appraiser's office. Florida's public records law doesn't require a special form — a written request describing the parcel is usually enough, and there's normally no fee for a simple lookup.",
+    remove: "It depends on the record type. Court and property records generally can't be altered outside a legal process, but factual errors (a wrong address, a misspelled name) can often be corrected through the holding agency. This platform would route you to the right correction request.",
+    who: "Permit and licensing records are generally public under Florida law, meaning most residents, businesses, and researchers can view them on request. Some fields, like personal financial details submitted with an application, may be redacted before release."
+  };
+  const chatWindow = document.getElementById('chatWindow');
+  function pushMsg(text, who){
+    const div = document.createElement('div');
+    div.className = 'msg ' + who;
+    const tag = document.createElement('span');
+    tag.className = 'chat-tag';
+    tag.textContent = who === 'user' ? 'You' : 'Assistant';
+    div.appendChild(tag);
+    div.appendChild(document.createTextNode(text));
+    chatWindow.appendChild(div);
+    chatWindow.scrollTop = chatWindow.scrollHeight;
+  }
+  document.querySelectorAll('.sample-q').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      pushMsg(btn.textContent, 'user');
+      setTimeout(()=> pushMsg(answers[btn.dataset.q], 'bot'), 350);
+    });
+  });
+  function genericReply(q){
+    const lower = q.toLowerCase();
+    if(lower.includes('camera')) return answers.cam;
+    if(lower.includes('remove') || lower.includes('correct')) return answers.remove;
+    if(lower.includes('permit') || lower.includes('who')) return answers.who;
+    if(lower.includes('request') || lower.includes('property')) return answers.req;
+    return "This is a prototype with a fixed set of sample answers. In the full version, this question would be routed to a records-navigation assistant trained on real public records procedures.";
+  }
+  document.getElementById('chatSend').addEventListener('click', ()=>{
+    const input = document.getElementById('chatInput');
+    if(!input.value.trim()) return;
+    pushMsg(input.value.trim(), 'user');
+    const q = input.value;
+    input.value='';
+    setTimeout(()=> pushMsg(genericReply(q), 'bot'), 350);
+  });
+  document.getElementById('chatInput').addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') document.getElementById('chatSend').click();
+  });
+
+  // Sample search demo
+  const sampleRecords = [
+    {title:"Traffic camera policy — Olive Ave & Banyan Blvd", meta:"Roadway · Sample-014"},
+    {title:"Residential permit filing template", meta:"Permits · Sample-022"},
+    {title:"County property record lookup guide", meta:"Property · Sample-031"},
+    {title:"Civil court filing access overview", meta:"Judicial · Sample-045"},
+    {title:"Public safety incident report request form", meta:"Public Safety · Sample-052"},
+    {title:"Automated license plate reader retention schedule", meta:"Roadway · Sample-017"},
+    {title:"Business license public record excerpt", meta:"Permits · Sample-026"}
+  ];
+  const resultList = document.getElementById('resultList');
+  function renderResults(filter=""){
+    resultList.innerHTML = "";
+    const f = filter.toLowerCase();
+    sampleRecords.filter(r => r.title.toLowerCase().includes(f) || r.meta.toLowerCase().includes(f))
+      .forEach(r=>{
+        const div = document.createElement('div');
+        div.className = 'result';
+        div.innerHTML = `<span class="rtitle">${r.title}</span><span class="rmeta">${r.meta}</span>`;
+        resultList.appendChild(div);
+      });
+    if(resultList.children.length === 0){
+      resultList.innerHTML = '<div class="result"><span class="rtitle">No sample entries match.</span></div>';
+    }
+  }
+  renderResults();
+  document.getElementById('searchInput').addEventListener('input', (e)=> renderResults(e.target.value));
+</script>
+
+</body>
+</html>
